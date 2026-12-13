@@ -1,0 +1,6 @@
+# Ode to Joy - letter sheet demo
+# [abc] = chord, spaces = one step, | = rest, tyu = quick notes
+[8wu] u i o [59o] i u y
+[8wt] t y u [59u] - y y |
+[8wu] u i o [59o] i u y
+[8wt] t y u [58y] - t t
