@@ -12,8 +12,8 @@ import urllib.request
 
 from .loaders import SUPPORTED
 from .midi import MidiError
+from .paths import SONGS_DIR
 
-SONGS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "songs")
 MAX_BYTES = 50 * 1024 * 1024
 USER_AGENT = "autopiano/1.0"
 

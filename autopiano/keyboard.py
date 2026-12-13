@@ -29,8 +29,8 @@ class Keyboard:
 
 
 class DryRunKeyboard(Keyboard):
-    def __init__(self, out=sys.stdout):
-        self.out = out
+    def __init__(self, out=None):
+        self.out = out or sys.stdout or open(os.devnull, "w")  # no stdout in the .exe
         self._names = {v: k for k, v in KEYCODES.items()}
         self._names[SHIFT] = "SHIFT"
         self._names[CTRL] = "CTRL"

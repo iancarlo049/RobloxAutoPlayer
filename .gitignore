@@ -3,3 +3,8 @@ __pycache__/
 
 # Converted-score cache
 songs/.cache/
+
+# Windows build
+build/
+dist/
+*.spec

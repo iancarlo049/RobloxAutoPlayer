@@ -16,8 +16,7 @@ from .keyboard import open_keyboard
 from .player import Player
 from .pianoview import PianoView
 from .keymap import CTRL
-
-SONGS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "songs")
+from .paths import SONGS_DIR, ensure_songs_dir
 
 
 class App:
@@ -139,7 +138,7 @@ class App:
             self.events.put(("kb_error", str(e)))
 
     def refresh(self):
-        os.makedirs(SONGS_DIR, exist_ok=True)
+        ensure_songs_dir()
         self.files = sorted(
             (os.path.join(SONGS_DIR, f) for f in os.listdir(SONGS_DIR)
              if f.lower().endswith(loaders.SUPPORTED)

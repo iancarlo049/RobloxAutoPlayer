@@ -16,9 +16,7 @@ import shutil
 import subprocess
 
 from .midi import MidiError
-
-CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                         "songs", ".cache")
+from .paths import CACHE_DIR
 
 TOOLS = {
     "musescore": {

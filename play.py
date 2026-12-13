@@ -11,8 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if not args or args == ["--dry-run"]:  # no file given: open the window
+    # The .exe has no console, so it is always the window.
+    if getattr(sys, "frozen", False) or not args or args == ["--dry-run"]:
         from autopiano.gui import main
-        sys.exit(main(dry_run=bool(args)))
+        sys.exit(main(dry_run=args == ["--dry-run"]))
     from autopiano.cli import main
     sys.exit(main(args))
